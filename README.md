@@ -15,115 +15,15 @@ sinais de fragilidade quando vistas de cima: declive forte, terreno côncavo que
 numa linguagem simples, para que mais gente saiba onde olhar com atenção antes da próxima
 chuva forte.
 
-## Novidade da versão 5 (nov/2026): o mapa Cicatrizes
-
-O novo mapa **Cicatrizes** mostra onde a terra *já* deslizou de 2017 a 2026: cerca de
-**1.000 deslizamentos** (230 ha) e **315 trechos de erosão na margem de rio** dentro do município,
-encontrados pela própria série de imagens do satélite Sentinel-2 (uma imagem a cada 5 dias, pixel de 10 m).
-Isso inclui anos em que não houve inventário oficial, como 2017, 2018, 2020, 2023 e 2025.
-
-Atualização de nov/2026: entrou o ano de 2017 (com as chuvas fortes de abril e de junho–julho);
-o mapa mostra também as manchas até 1 km além da divisa, para ver as duas margens do Rio Caí;
-e as margens de rio foram limpas: saíram as que eram beira de açude ou estrada, cada trecho ficou
-restrito a 30 m da água ou de um arroio, e trechos sobrepostos viraram um só (o cartão lista os
-códigos e anos juntados).
-Depois disso, as manchas passaram por uma **conferência visual feita por moradores**, em fotos de satélite
-de alta resolução e nas imagens do Sentinel-2 de antes e depois: saíram cerca de 270 que pareciam lavoura,
-corte de mata, obra, estrada ou açude, e algumas trocaram de classe. É uma conferência a olho, à distância,
-e pode ter erros; não substitui a vistoria no local. O mapa ainda não mostra todas as cicatrizes que existem:
-muitas não foram detectadas pelo modelo.
-
-Como foi feito:
-
-- Para cada pixel do município, o programa acompanha o verde da vegetação (NDVI) imagem por
-  imagem e procura **quedas bruscas que não se recuperam logo**, comparando com o entorno.
-- Um modelo de aprendizado de máquina separa o que parece deslizamento de outras mudanças
-  (lavoura, corte de mata, obra, estrada, margem de rio), usando o formato da mancha, o relevo,
-  a distância de estradas e rios, o comportamento da vegetação antes e depois e a chuva.
-- O modelo foi ensinado e conferido com os inventários de 2024 (SGB e UFRGS) e com **sete
-  rodadas de conferência às cegas**: 420 manchas sorteadas, olhadas uma a uma em imagens
-  coloridas do Sentinel-2 e do satélite brasileiro CBERS-4A (2 m) antes e depois da queda.
-- Para cada regra nova, o critério de aceite foi escrito **antes** de medir o resultado, e
-  regras que não passaram ficaram de fora.
-- Ficaram no mapa só as partes que passaram no teste:
-  - os deslizamentos em área de mata ou com queda forte de vegetação;
-  - os deslizamentos pequenos em área aberta, só quando houve chuva forte (≥ 77 mm em 24 h
-    no pluviômetro de Nova Petrópolis ou, sem ele, na estimativa de satélite da NASA) até
-    30 dias antes;
-  - manchas com menos de ~600 m² só quando estão a até 50 m de construções ou estradas;
-  - a erosão de margem só quando o modelo tem confiança alta.
-
-## Quanto os mapas acertam
-
-> **Resumo:** as encostas pintadas no mapa ocupam **16% do município** e reuniram
-> **73% dos deslizamentos de 2024**. Nas áreas de atenção **muito alta**, houve **7 vezes
-> mais deslizamentos** que na média do município.
-
-### Encostas: deslizamentos de 2024 em cada cor
-
-| Cor no mapa | Área do município | Deslizamentos de 2024 | Comparado à média |
-|---|---:|---:|---:|
-| 🟥 Atenção muito alta | 5% | **48%** | **7,0×** |
-| 🟧 Atenção alta | 10% | **25%** | **2,4×** |
-| Sem cor (média e baixa) | 84% | 27% | 0,4× |
-
-- O teste usou os 335 deslizamentos de 2024 mapeados pelo Serviço Geológico do Brasil.
-  Cada parte do município foi avaliada por um modelo que **não tinha visto** os
-  deslizamentos daquela parte, para medir o acerto em lugares "novos" e não só repetir o
-  que o modelo decorou.
-- Em outro inventário independente (pontos da NASA), 79% dos deslizamentos caíram nas
-  áreas coloridas.
-- Dos 15 pontos de deslizamento conhecidos de moradores, 14 ficaram em áreas de atenção
-  alta ou muito alta (13 em muito alta), e 9 de 13 quedas de barreira noticiadas nas
-  rodovias também.
-- **Como ler:** a cor diz onde é *mais provável*, não que vai deslizar. Mesmo em atenção
-  muito alta, só cerca de 3,4% do terreno deslizou em 2024, uma das chuvas mais fortes já
-  registradas. E cerca de um quarto dos deslizamentos aconteceu em áreas sem cor: **área sem cor
-  não é área sem risco**.
-
-### Cicatrizes: as manchas são mesmo deslizamentos?
-
-| Teste | Resultado |
-|---|---|
-| Manchas sorteadas e conferidas nas imagens | **40% a 58%** confirmadas como deslizamento |
-| Chuva de maio de 2024: manchas junto de um deslizamento do SGB ou da UFRGS | **84%** |
-| Chuva de maio de 2024: deslizamentos do SGB e da UFRGS que o satélite viu | 308 de 816 (**38%**) |
-| Erosão de margem conferida nas imagens | **44 de 45** confirmadas |
-
-- Nas chuvas fortes o mapa é confiável: quase todas as manchas de maio de 2024 estão junto de
-  deslizamentos confirmados no chão. Nos anos comuns, cerca de metade das manchas é outra
-  coisa: corte de estrada ou obra, lavoura, ou mudança pequena demais para ter certeza.
-- O satélite **não vê tudo**: deslizamentos pequenos, embaixo de árvores ou escondidos por
-  nuvem escapam. Em 2024 ele viu cerca de 4 em cada 10 deslizamentos mapeados pelo SGB e pela UFRGS.
-- A data mostrada é a da primeira imagem sem nuvem que mostra a mudança, e pode vir semanas
-  depois do deslizamento.
-- Os testes foram feitos com um modelo que não tinha visto a parte do município testada.
-
-### Crescimento da cidade: a tendência acerta?
-
-A tendência foi testada no passado: um modelo treinado só com o crescimento de 2006 a 2015
-apontou onde a cidade cresceria de 2016 a 2021, e o resultado foi comparado com o que de
-fato aconteceu.
-
-| Azul no mapa | Virou cidade ali ou a até 100 m | O próprio terreno virou cidade | Comparado ao acaso |
-|---|---:|---:|---:|
-| Forte | **69%** | 9,2% | **18×** |
-| Média | 57% | 5,7% | 11× |
-| Fraca | 53% | 4,2% | 8× |
-
-- **60%** de tudo o que virou cidade de 2016 a 2021 ficou dentro do azul ou a até 100 m dele.
-- **Como ler:** o mapa acerta bem a *região* para onde a cidade vai, não o *lote*. O teste
-  cobriu 6 anos; em 10 anos, como no mapa, as taxas tendem a ser maiores.
-
 ## Os mapas
 
 1. **Encostas**: áreas de atenção alta ou muito alta para deslizamento, setores de
    risco oficiais do Serviço Geológico do Brasil e sinais de alerta no terreno. O modelo
    olha o relevo (declive, forma da encosta, caminho da água), a cobertura do solo e o
    histórico de corte da mata, e aprendeu com os deslizamentos de 2024 de toda a região da Serra,
-   não só do município. Desde a versão 4 (nov/2026), usa também um resumo do que os
+   não só do município. Usa também um resumo do que os
    satélites viam de cada lugar em 2023, antes do desastre.
-2. **Cicatrizes** (novo na versão 5): deslizamentos e erosão de margem de rio vistos pelo
+2. **Cicatrizes**: deslizamentos e erosão de margem de rio vistos pelo
    satélite de 2017 a 2026. Mostra o que já aconteceu; o mapa de Encostas mostra onde é mais
    provável acontecer. Cada mancha tem um código (toque nela): se alguma não confere com o
    terreno, informe o código para que seja corrigida.
@@ -141,6 +41,79 @@ fato aconteceu.
 
 Cada mapa pode ser visto sobre imagem de satélite ou mapa simples, em 2D ou 3D, e cada
 painel traz os números de acerto ao lado da legenda.
+
+## Quanto os mapas acertam
+
+> **Resumo:** as encostas pintadas no mapa ocupam **16% do município** e reuniram **71% dos deslizamentos de
+> 2024**. Em outros anos e em deslizamentos que o modelo nunca viu, o acerto é bem menor: cerca de **1 em cada 4**
+> caiu nas áreas pintadas (o acaso seria 1 em 6). No mapa de cicatrizes, cerca de **3 em cada 4** manchas mostradas
+> são deslizamento.
+
+### Encostas: deslizamentos de 2024 em cada cor
+
+| Cor no mapa | Área do município | Deslizamentos de 2024 | Comparado à média |
+|---|---:|---:|---:|
+| 🟥 Atenção muito alta | 5,5% | **46%** | **6,6×** |
+| 🟧 Atenção alta | 10,5% | **25%** | **1,9×** |
+| Sem cor (média e baixa) | 84% | 29% | 0,5× |
+
+- O teste usou os 335 deslizamentos de 2024 mapeados pelo Serviço Geológico do Brasil. Cada parte do município foi
+  avaliada por um modelo que **não tinha visto** os deslizamentos daquela parte.
+- Em outro inventário independente (pontos da NASA), 72% dos deslizamentos caíram nas áreas coloridas. Dos 23 pontos
+  de deslizamento conhecidos de moradores, 15 ficaram em atenção alta ou muito alta; das 13 quedas de barreira
+  noticiadas nas rodovias, 7.
+
+### Encostas: e em outras chuvas?
+
+2024 foi uma chuva extrema, e o mapa aprendeu com ela. Para saber como ele se sai em outras situações:
+
+| Teste | Deslizamentos nas áreas pintadas (16% do município) |
+|---|---:|
+| Deslizamentos de outros anos (2017–2023, 2025–2026), cada ano testado com um modelo que não o viu | **22%** |
+| 49 deslizamentos de uma conferência às cegas, que o modelo nunca viu | **27%** |
+| Acaso (se o mapa fosse sorteado) | 15% |
+
+- Fora de uma chuva como a de 2024, o mapa ajuda, mas pouco: as áreas pintadas reúnem cerca de **1,5 a 1,8 vez** o
+  que se esperaria ao acaso. Nesses anos, muitos deslizamentos acontecem fora das encostas mais íngremes, em cortes de
+  estrada, terrenos mexidos e encostas menores.
+- **Como ler:** a cor diz onde é *mais provável*, não que vai deslizar. Mesmo em atenção muito alta, só cerca de 3% do
+  terreno deslizou em 2024. E muitos deslizamentos acontecem em áreas sem cor: **área sem cor não é área sem risco**.
+
+### Cicatrizes: as manchas são mesmo deslizamentos?
+
+Teste principal: **200 manchas sorteadas**, conferidas às cegas por morador (sem saber o que o modelo tinha dito),
+olhando as imagens do satélite da época da mudança e fotos de alta resolução de antes e depois.
+
+| O que foi medido | Resultado |
+|---|---:|
+| **Manchas que o mapa mostra** (confiança alta e conferidas por morador, ~800) | **cerca de 74%** são deslizamento (62% a 83%) |
+| Confiança alta | 71% (57% a 82%) |
+| Confiança média (oculta; aparece pela caixinha) | 35% (22% a 49%) |
+| Confiança baixa (oculta; aparece pela caixinha) | 26% (15% a 40%) |
+| Manchas com chuva forte que o modelo descartou | cerca de 2% eram deslizamento |
+| Erosão de margem conferida nas imagens | 44 de 45 confirmadas |
+
+- Quando não é deslizamento, a mancha costuma ser **corte de mata para lavoura** ou **corte de estrada ou obra**.
+- O satélite **não vê tudo**: deslizamentos pequenos (menos de ~400 m²), embaixo de árvores, de chuva fraca ou
+  escondidos por nuvem ficam de fora.
+- A conferência é visual, à distância, e pode ter erros. Os números entre parênteses mostram a margem de incerteza.
+- A data mostrada é a da primeira imagem sem nuvem que mostra a mudança, e pode vir semanas depois do deslizamento.
+
+### Crescimento da cidade: a tendência acerta?
+
+A tendência foi testada no passado: um modelo treinado só com o crescimento de 2006 a 2015
+apontou onde a cidade cresceria de 2016 a 2021, e o resultado foi comparado com o que de
+fato aconteceu.
+
+| Azul no mapa | Virou cidade ali ou a até 100 m | O próprio terreno virou cidade | Comparado ao acaso |
+|---|---:|---:|---:|
+| Forte | **69%** | 9,2% | **18×** |
+| Média | 57% | 5,7% | 11× |
+| Fraca | 53% | 4,2% | 8× |
+
+- **60%** de tudo o que virou cidade de 2016 a 2021 ficou dentro do azul ou a até 100 m dele.
+- **Como ler:** o mapa acerta bem a *região* para onde a cidade vai, não o *lote*. O teste
+  cobriu 6 anos; em 10 anos, como no mapa, as taxas tendem a ser maiores.
 
 ## Fontes
 
@@ -168,6 +141,28 @@ painel traz os números de acerto ao lado da legenda.
   fica imprecisa, e deslizamentos menores que cerca de 300 m² quase não aparecem.
 - Profundidade do solo e drenagem de casas e estradas não são vistas por satélite e
   pesam muito no risco real.
+
+## O que pode melhorar
+
+Estes mapas foram feitos só com dados gratuitos. O que mais faria diferença:
+
+- **Imagens de satélite com mais detalhe.** O Sentinel-2 tem pixel de 10 m: um deslizamento pequeno ocupa poucos
+  pixels e se confunde com corte de mata, lavoura ou obra. Imagens de 3 m (PlanetScope) ou de menos de 1 m (fotos de
+  alta resolução) separariam bem melhor uma cicatriz de deslizamento de uma área desmatada ou de uma estrada nova.
+- **Imagens mais frequentes.** Um deslizamento acontece em horas; uma obra ou um desmatamento costuma levar dias ou
+  semanas. Com imagens diárias, dava para separar os dois pelo tempo da mudança e datar o deslizamento no dia da
+  chuva. Hoje, com uma imagem a cada 5 dias e muita nuvem nos períodos de chuva, a data pode ficar semanas depois.
+- **Relevo com mais detalhe (LiDAR).** O relevo usado tem 30 m. Um levantamento LiDAR (laser aéreo, ~1 m) mostraria
+  cicatrizes antigas escondidas sob a mata, cortes de estrada, a forma exata das encostas e por onde a água escorre,
+  o que melhora tanto o mapa de encostas quanto o de cicatrizes.
+- **Mais pluviômetros (para o mapa de cicatrizes e para os alertas).** O mapa de encostas não usa chuva: ele mostra
+  onde o terreno é frágil. Mas o mapa de cicatrizes só aceita um deslizamento quando houve chuva forte (77 mm em
+  24 horas), e hoje essa chuva vem de um só pluviômetro no município e de um satélite com pixel de ~10 km. Uma chuva
+  forte isolada numa encosta pode passar sem registro, e o deslizamento que ela causou fica de fora. Com mais
+  pluviômetros, o mapa de cicatrizes erraria menos, o mapa de encostas aprenderia com exemplos melhores, e daria para
+  saber com mais segurança quanta chuva costuma provocar deslizamentos.
+- **Conferência em campo.** A conferência atual é visual, à distância. Visitar uma amostra de manchas confirmaria o
+  que é deslizamento e daria um acerto mais seguro.
 
 ## Aviso
 

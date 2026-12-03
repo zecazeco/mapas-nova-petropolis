@@ -19,7 +19,7 @@
   --sgb: #2f6fd6; --sem-setor: #7a2fb5;
   --nivel1: #c81e1e; --nivel2: #f08c1e; --nivel3: #f2c94c;
   --agua: #2f8fd6; --noticia: #111814;
-  --cic: #ff2fb4; --marg: #22d3ee;
+  --cic: #ff2fb4; --marg: #22d3ee; --cic-media: #ff8fd3; --cic-baixa: #ffd0ec; --cic-borda-mor: #ffffff;
   --urb: #ffd84d; --novo: #ff5a1f; --proj: #33c6e0;
   --nativa: #1f7a3a; --silv: #e0b21a; --nativa-nova: #8fe07a; --silv-nova: #f6e48f; --cortado: #f08c1e; --cortado-risco: #c81e1e;
   --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
@@ -116,6 +116,8 @@ h3 { font: 600 1rem var(--font-display); margin: 1.1rem 0 0.3rem; }
 .ano output { font: 800 2.3rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
 .ano button { font: 700 1rem var(--font-body); width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-fg); cursor: pointer; flex: none; }
 input[type="range"] { width: 100%; accent-color: var(--accent); }
+.ano-sel { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; margin: 0.2rem 0 0.9rem; }
+.ano-sel select { font: inherit; font-weight: 400; padding: 0.35rem 0.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
 .escala { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; margin-bottom: 0.8rem; }
 /* botões sobre o mapa */
 .alternador { position: absolute; z-index: 5; top: 10px; left: 10px; display: flex; flex-direction: column; gap: 6px; }
@@ -134,7 +136,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 @media (max-width: 760px) {
   .corpo { grid-template-columns: 1fr; grid-template-rows: 58vh auto; overflow-y: auto; }
   .palco { grid-row: 1; height: 58vh; }
-  .painel { grid-row: 2; border-right: 0; border-top: 1px solid var(--line); overflow: visible; padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .painel { grid-row: 2; border-right: 0; border-top: 1px solid var(--line); overflow: visible; padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; }
+  /* no celular, o seletor de ano fica logo abaixo do mapa, antes do título e do texto */
+  .painel > .ano-bloco { order: -1; margin-bottom: 0.6rem; }
   nav.menu { flex-wrap: nowrap; gap: clamp(0.15rem, 1vw, 0.3rem); width: 100%; }
   nav.menu a, nav.menu button.ajuda-btn { padding: 0.35rem clamp(0.25rem, 1.3vw, 0.6rem); font-size: clamp(0.64rem, 3vw, 0.82rem); white-space: nowrap; }
   .so-pc { display: none; }
@@ -150,7 +154,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 </head>
 <body>
 <header class="topo">
-  <h1 class="marca">Mapas de Risco de Nova Petrópolis<small>Feito com imagens de satélite e um modelo de deslizamentos (versão 5, nov/2026)</small></h1>
+  <h1 class="marca">Mapas de Risco de Nova Petrópolis<small>Feito com imagens de satélite e um modelo de deslizamentos (versão 6, dez/2026)</small></h1>
   <nav class="menu" aria-label="Escolha o mapa">
     <a href="#encostas" data-v="encostas">Encostas</a>
     <a href="#cicatrizes" data-v="cicatrizes">Cicatrizes</a>
@@ -174,46 +178,38 @@ sinais de fragilidade quando vistas de cima: declive forte, terreno côncavo que
 água, beira de estrada e mata cortada. Estes mapas reúnem essas pistas num lugar só,
 numa linguagem simples, para que mais gente saiba onde olhar com atenção antes da próxima
 chuva forte.</p>
-<h2>Novidade da versão 5 (nov/2026): o mapa Cicatrizes</h2>
-<p>O novo mapa <strong>Cicatrizes</strong> mostra onde a terra <em>já</em> deslizou de 2017 a 2026: cerca de
-<strong>1.000 deslizamentos</strong> (230 ha) e <strong>315 trechos de erosão na margem de rio</strong> dentro do município,
-encontrados pela própria série de imagens do satélite Sentinel-2 (uma imagem a cada 5 dias, pixel de 10 m).
-Isso inclui anos em que não houve inventário oficial, como 2017, 2018, 2020, 2023 e 2025.</p>
-<p>Atualização de nov/2026: entrou o ano de 2017 (com as chuvas fortes de abril e de junho–julho);
-o mapa mostra também as manchas até 1 km além da divisa, para ver as duas margens do Rio Caí;
-e as margens de rio foram limpas: saíram as que eram beira de açude ou estrada, cada trecho ficou
-restrito a 30 m da água ou de um arroio, e trechos sobrepostos viraram um só (o cartão lista os
-códigos e anos juntados).
-Depois disso, as manchas passaram por uma <strong>conferência visual feita por moradores</strong>, em fotos de satélite
-de alta resolução e nas imagens do Sentinel-2 de antes e depois: saíram cerca de 270 que pareciam lavoura,
-corte de mata, obra, estrada ou açude, e algumas trocaram de classe. É uma conferência a olho, à distância,
-e pode ter erros; não substitui a vistoria no local. O mapa ainda não mostra todas as cicatrizes que existem:
-muitas não foram detectadas pelo modelo.</p>
-<p>Como foi feito:</p>
-<ul>
-<li>Para cada pixel do município, o programa acompanha o verde da vegetação (NDVI) imagem por
-  imagem e procura <strong>quedas bruscas que não se recuperam logo</strong>, comparando com o entorno.</li>
-<li>Um modelo de aprendizado de máquina separa o que parece deslizamento de outras mudanças
-  (lavoura, corte de mata, obra, estrada, margem de rio), usando o formato da mancha, o relevo,
-  a distância de estradas e rios, o comportamento da vegetação antes e depois e a chuva.</li>
-<li>O modelo foi ensinado e conferido com os inventários de 2024 (SGB e UFRGS) e com <strong>sete
-  rodadas de conferência às cegas</strong>: 420 manchas sorteadas, olhadas uma a uma em imagens
-  coloridas do Sentinel-2 e do satélite brasileiro CBERS-4A (2 m) antes e depois da queda.</li>
-<li>Para cada regra nova, o critério de aceite foi escrito <strong>antes</strong> de medir o resultado, e
-  regras que não passaram ficaram de fora.</li>
-<li>Ficaram no mapa só as partes que passaram no teste:</li>
-<li>os deslizamentos em área de mata ou com queda forte de vegetação;</li>
-<li>os deslizamentos pequenos em área aberta, só quando houve chuva forte (≥ 77 mm em 24 h
-    no pluviômetro de Nova Petrópolis ou, sem ele, na estimativa de satélite da NASA) até
-    30 dias antes;</li>
-<li>manchas com menos de ~600 m² só quando estão a até 50 m de construções ou estradas;</li>
-<li>a erosão de margem só quando o modelo tem confiança alta.</li>
-</ul>
+<h2>Os mapas</h2>
+<ol>
+<li><strong>Encostas</strong>: áreas de atenção alta ou muito alta para deslizamento, setores de
+   risco oficiais do Serviço Geológico do Brasil e sinais de alerta no terreno. O modelo
+   olha o relevo (declive, forma da encosta, caminho da água), a cobertura do solo e o
+   histórico de corte da mata, e aprendeu com os deslizamentos de 2024 de toda a região da Serra,
+   não só do município. Usa também um resumo do que os
+   satélites viam de cada lugar em 2023, antes do desastre.</li>
+<li><strong>Cicatrizes</strong>: deslizamentos e erosão de margem de rio vistos pelo
+   satélite de 2017 a 2026. Mostra o que já aconteceu; o mapa de Encostas mostra onde é mais
+   provável acontecer. Cada mancha tem um código (toque nela): se alguma não confere com o
+   terreno, informe o código para que seja corrigida.</li>
+<li><strong>Rodovias</strong>: trechos da BR-116 e da RS-235 mais sujeitos a queda de barreira, com a
+   quilometragem das placas, pontes e bueiros que podem entupir e deslizamentos
+   noticiados de 2016 a 2026. Cerca de 60% da BR-116 no município passa por encostas de
+   atenção alta ou muito alta.</li>
+<li><strong>Crescimento da cidade</strong>: a área urbana ano a ano desde 1985 e as regiões com tendência
+   de crescimento nos próximos 10 anos (cerca de 210 ha no ritmo atual). Mostra também
+   quanto do crescimento recente avançou sobre encostas de atenção.</li>
+<li><strong>Mata</strong>: mata nativa e plantações ano a ano desde 2001, onde foram cortadas e onde a mata
+   voltou, com destaque para cortes em encostas de atenção. De 2001 a 2025, cerca de
+   1.850 ha de mata ou plantação foram cortados e não voltaram (240 ha em encostas de
+   atenção), e cerca de 2.700 ha de mata surgiram ou voltaram.</li>
+</ol>
+<p>Cada mapa pode ser visto sobre imagem de satélite ou mapa simples, em 2D ou 3D, e cada
+painel traz os números de acerto ao lado da legenda.</p>
 <h2>Quanto os mapas acertam</h2>
 <blockquote>
-<p><strong>Resumo:</strong> as encostas pintadas no mapa ocupam <strong>16% do município</strong> e reuniram
-<strong>73% dos deslizamentos de 2024</strong>. Nas áreas de atenção <strong>muito alta</strong>, houve <strong>7 vezes
-mais deslizamentos</strong> que na média do município.</p>
+<p><strong>Resumo:</strong> as encostas pintadas no mapa ocupam <strong>16% do município</strong> e reuniram <strong>71% dos deslizamentos de
+2024</strong>. Em outros anos e em deslizamentos que o modelo nunca viu, o acerto é bem menor: cerca de <strong>1 em cada 4</strong>
+caiu nas áreas pintadas (o acaso seria 1 em 6). No mapa de cicatrizes, cerca de <strong>3 em cada 4</strong> manchas mostradas
+são deslizamento.</p>
 </blockquote>
 <h3>Encostas: deslizamentos de 2024 em cada cor</h3>
 <div class="tabela"><table>
@@ -228,75 +224,105 @@ mais deslizamentos</strong> que na média do município.</p>
 <tbody>
 <tr>
 <td>🟥 Atenção muito alta</td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;"><strong>48%</strong></td>
-<td style="text-align: right;"><strong>7,0×</strong></td>
+<td style="text-align: right;">5,5%</td>
+<td style="text-align: right;"><strong>46%</strong></td>
+<td style="text-align: right;"><strong>6,6×</strong></td>
 </tr>
 <tr>
 <td>🟧 Atenção alta</td>
-<td style="text-align: right;">10%</td>
+<td style="text-align: right;">10,5%</td>
 <td style="text-align: right;"><strong>25%</strong></td>
-<td style="text-align: right;"><strong>2,4×</strong></td>
+<td style="text-align: right;"><strong>1,9×</strong></td>
 </tr>
 <tr>
 <td>Sem cor (média e baixa)</td>
 <td style="text-align: right;">84%</td>
-<td style="text-align: right;">27%</td>
-<td style="text-align: right;">0,4×</td>
+<td style="text-align: right;">29%</td>
+<td style="text-align: right;">0,5×</td>
 </tr>
 </tbody>
 </table></div>
 <ul>
-<li>O teste usou os 335 deslizamentos de 2024 mapeados pelo Serviço Geológico do Brasil.
-  Cada parte do município foi avaliada por um modelo que <strong>não tinha visto</strong> os
-  deslizamentos daquela parte, para medir o acerto em lugares "novos" e não só repetir o
-  que o modelo decorou.</li>
-<li>Em outro inventário independente (pontos da NASA), 79% dos deslizamentos caíram nas
-  áreas coloridas.</li>
-<li>Dos 15 pontos de deslizamento conhecidos de moradores, 14 ficaram em áreas de atenção
-  alta ou muito alta (13 em muito alta), e 9 de 13 quedas de barreira noticiadas nas
-  rodovias também.</li>
-<li><strong>Como ler:</strong> a cor diz onde é <em>mais provável</em>, não que vai deslizar. Mesmo em atenção
-  muito alta, só cerca de 3,4% do terreno deslizou em 2024, uma das chuvas mais fortes já
-  registradas. E cerca de um quarto dos deslizamentos aconteceu em áreas sem cor: <strong>área sem cor
-  não é área sem risco</strong>.</li>
+<li>O teste usou os 335 deslizamentos de 2024 mapeados pelo Serviço Geológico do Brasil. Cada parte do município foi
+  avaliada por um modelo que <strong>não tinha visto</strong> os deslizamentos daquela parte.</li>
+<li>Em outro inventário independente (pontos da NASA), 72% dos deslizamentos caíram nas áreas coloridas. Dos 23 pontos
+  de deslizamento conhecidos de moradores, 15 ficaram em atenção alta ou muito alta; das 13 quedas de barreira
+  noticiadas nas rodovias, 7.</li>
 </ul>
-<h3>Cicatrizes: as manchas são mesmo deslizamentos?</h3>
+<h3>Encostas: e em outras chuvas?</h3>
+<p>2024 foi uma chuva extrema, e o mapa aprendeu com ela. Para saber como ele se sai em outras situações:</p>
 <div class="tabela"><table>
 <thead>
 <tr>
 <th>Teste</th>
-<th>Resultado</th>
+<th style="text-align: right;">Deslizamentos nas áreas pintadas (16% do município)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Manchas sorteadas e conferidas nas imagens</td>
-<td><strong>40% a 58%</strong> confirmadas como deslizamento</td>
+<td>Deslizamentos de outros anos (2017–2023, 2025–2026), cada ano testado com um modelo que não o viu</td>
+<td style="text-align: right;"><strong>22%</strong></td>
 </tr>
 <tr>
-<td>Chuva de maio de 2024: manchas junto de um deslizamento do SGB ou da UFRGS</td>
-<td><strong>84%</strong></td>
+<td>49 deslizamentos de uma conferência às cegas, que o modelo nunca viu</td>
+<td style="text-align: right;"><strong>27%</strong></td>
 </tr>
 <tr>
-<td>Chuva de maio de 2024: deslizamentos do SGB e da UFRGS que o satélite viu</td>
-<td>308 de 816 (<strong>38%</strong>)</td>
-</tr>
-<tr>
-<td>Erosão de margem conferida nas imagens</td>
-<td><strong>44 de 45</strong> confirmadas</td>
+<td>Acaso (se o mapa fosse sorteado)</td>
+<td style="text-align: right;">15%</td>
 </tr>
 </tbody>
 </table></div>
 <ul>
-<li>Nas chuvas fortes o mapa é confiável: quase todas as manchas de maio de 2024 estão junto de
-  deslizamentos confirmados no chão. Nos anos comuns, cerca de metade das manchas é outra
-  coisa: corte de estrada ou obra, lavoura, ou mudança pequena demais para ter certeza.</li>
-<li>O satélite <strong>não vê tudo</strong>: deslizamentos pequenos, embaixo de árvores ou escondidos por
-  nuvem escapam. Em 2024 ele viu cerca de 4 em cada 10 deslizamentos mapeados pelo SGB e pela UFRGS.</li>
-<li>A data mostrada é a da primeira imagem sem nuvem que mostra a mudança, e pode vir semanas
-  depois do deslizamento.</li>
-<li>Os testes foram feitos com um modelo que não tinha visto a parte do município testada.</li>
+<li>Fora de uma chuva como a de 2024, o mapa ajuda, mas pouco: as áreas pintadas reúnem cerca de <strong>1,5 a 1,8 vez</strong> o
+  que se esperaria ao acaso. Nesses anos, muitos deslizamentos acontecem fora das encostas mais íngremes, em cortes de
+  estrada, terrenos mexidos e encostas menores.</li>
+<li><strong>Como ler:</strong> a cor diz onde é <em>mais provável</em>, não que vai deslizar. Mesmo em atenção muito alta, só cerca de 3% do
+  terreno deslizou em 2024. E muitos deslizamentos acontecem em áreas sem cor: <strong>área sem cor não é área sem risco</strong>.</li>
+</ul>
+<h3>Cicatrizes: as manchas são mesmo deslizamentos?</h3>
+<p>Teste principal: <strong>200 manchas sorteadas</strong>, conferidas às cegas por morador (sem saber o que o modelo tinha dito),
+olhando as imagens do satélite da época da mudança e fotos de alta resolução de antes e depois.</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>O que foi medido</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Manchas que o mapa mostra</strong> (confiança alta e conferidas por morador, ~800)</td>
+<td style="text-align: right;"><strong>cerca de 74%</strong> são deslizamento (62% a 83%)</td>
+</tr>
+<tr>
+<td>Confiança alta</td>
+<td style="text-align: right;">71% (57% a 82%)</td>
+</tr>
+<tr>
+<td>Confiança média (oculta; aparece pela caixinha)</td>
+<td style="text-align: right;">35% (22% a 49%)</td>
+</tr>
+<tr>
+<td>Confiança baixa (oculta; aparece pela caixinha)</td>
+<td style="text-align: right;">26% (15% a 40%)</td>
+</tr>
+<tr>
+<td>Manchas com chuva forte que o modelo descartou</td>
+<td style="text-align: right;">cerca de 2% eram deslizamento</td>
+</tr>
+<tr>
+<td>Erosão de margem conferida nas imagens</td>
+<td style="text-align: right;">44 de 45 confirmadas</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Quando não é deslizamento, a mancha costuma ser <strong>corte de mata para lavoura</strong> ou <strong>corte de estrada ou obra</strong>.</li>
+<li>O satélite <strong>não vê tudo</strong>: deslizamentos pequenos (menos de ~400 m²), embaixo de árvores, de chuva fraca ou
+  escondidos por nuvem ficam de fora.</li>
+<li>A conferência é visual, à distância, e pode ter erros. Os números entre parênteses mostram a margem de incerteza.</li>
+<li>A data mostrada é a da primeira imagem sem nuvem que mostra a mudança, e pode vir semanas depois do deslizamento.</li>
 </ul>
 <h3>Crescimento da cidade: a tendência acerta?</h3>
 <p>A tendência foi testada no passado: um modelo treinado só com o crescimento de 2006 a 2015
@@ -337,32 +363,6 @@ fato aconteceu.</p>
 <li><strong>Como ler:</strong> o mapa acerta bem a <em>região</em> para onde a cidade vai, não o <em>lote</em>. O teste
   cobriu 6 anos; em 10 anos, como no mapa, as taxas tendem a ser maiores.</li>
 </ul>
-<h2>Os mapas</h2>
-<ol>
-<li><strong>Encostas</strong>: áreas de atenção alta ou muito alta para deslizamento, setores de
-   risco oficiais do Serviço Geológico do Brasil e sinais de alerta no terreno. O modelo
-   olha o relevo (declive, forma da encosta, caminho da água), a cobertura do solo e o
-   histórico de corte da mata, e aprendeu com os deslizamentos de 2024 de toda a região da Serra,
-   não só do município. Desde a versão 4 (nov/2026), usa também um resumo do que os
-   satélites viam de cada lugar em 2023, antes do desastre.</li>
-<li><strong>Cicatrizes</strong> (novo na versão 5): deslizamentos e erosão de margem de rio vistos pelo
-   satélite de 2017 a 2026. Mostra o que já aconteceu; o mapa de Encostas mostra onde é mais
-   provável acontecer. Cada mancha tem um código (toque nela): se alguma não confere com o
-   terreno, informe o código para que seja corrigida.</li>
-<li><strong>Rodovias</strong>: trechos da BR-116 e da RS-235 mais sujeitos a queda de barreira, com a
-   quilometragem das placas, pontes e bueiros que podem entupir e deslizamentos
-   noticiados de 2016 a 2026. Cerca de 60% da BR-116 no município passa por encostas de
-   atenção alta ou muito alta.</li>
-<li><strong>Crescimento da cidade</strong>: a área urbana ano a ano desde 1985 e as regiões com tendência
-   de crescimento nos próximos 10 anos (cerca de 210 ha no ritmo atual). Mostra também
-   quanto do crescimento recente avançou sobre encostas de atenção.</li>
-<li><strong>Mata</strong>: mata nativa e plantações ano a ano desde 2001, onde foram cortadas e onde a mata
-   voltou, com destaque para cortes em encostas de atenção. De 2001 a 2025, cerca de
-   1.850 ha de mata ou plantação foram cortados e não voltaram (240 ha em encostas de
-   atenção), e cerca de 2.700 ha de mata surgiram ou voltaram.</li>
-</ol>
-<p>Cada mapa pode ser visto sobre imagem de satélite ou mapa simples, em 2D ou 3D, e cada
-painel traz os números de acerto ao lado da legenda.</p>
 <h2>Fontes</h2>
 <ul>
 <li>Imagens de satélite: Sentinel-2 (ESA/Copernicus), CBERS-4A (INPE) e Landsat (NASA/USGS)</li>
@@ -389,6 +389,27 @@ painel traz os números de acerto ao lado da legenda.</p>
   fica imprecisa, e deslizamentos menores que cerca de 300 m² quase não aparecem.</li>
 <li>Profundidade do solo e drenagem de casas e estradas não são vistas por satélite e
   pesam muito no risco real.</li>
+</ul>
+<h2>O que pode melhorar</h2>
+<p>Estes mapas foram feitos só com dados gratuitos. O que mais faria diferença:</p>
+<ul>
+<li><strong>Imagens de satélite com mais detalhe.</strong> O Sentinel-2 tem pixel de 10 m: um deslizamento pequeno ocupa poucos
+  pixels e se confunde com corte de mata, lavoura ou obra. Imagens de 3 m (PlanetScope) ou de menos de 1 m (fotos de
+  alta resolução) separariam bem melhor uma cicatriz de deslizamento de uma área desmatada ou de uma estrada nova.</li>
+<li><strong>Imagens mais frequentes.</strong> Um deslizamento acontece em horas; uma obra ou um desmatamento costuma levar dias ou
+  semanas. Com imagens diárias, dava para separar os dois pelo tempo da mudança e datar o deslizamento no dia da
+  chuva. Hoje, com uma imagem a cada 5 dias e muita nuvem nos períodos de chuva, a data pode ficar semanas depois.</li>
+<li><strong>Relevo com mais detalhe (LiDAR).</strong> O relevo usado tem 30 m. Um levantamento LiDAR (laser aéreo, ~1 m) mostraria
+  cicatrizes antigas escondidas sob a mata, cortes de estrada, a forma exata das encostas e por onde a água escorre,
+  o que melhora tanto o mapa de encostas quanto o de cicatrizes.</li>
+<li><strong>Mais pluviômetros (para o mapa de cicatrizes e para os alertas).</strong> O mapa de encostas não usa chuva: ele mostra
+  onde o terreno é frágil. Mas o mapa de cicatrizes só aceita um deslizamento quando houve chuva forte (77 mm em
+  24 horas), e hoje essa chuva vem de um só pluviômetro no município e de um satélite com pixel de ~10 km. Uma chuva
+  forte isolada numa encosta pode passar sem registro, e o deslizamento que ela causou fica de fora. Com mais
+  pluviômetros, o mapa de cicatrizes erraria menos, o mapa de encostas aprenderia com exemplos melhores, e daria para
+  saber com mais segurança quanta chuva costuma provocar deslizamentos.</li>
+<li><strong>Conferência em campo.</strong> A conferência atual é visual, à distância. Visitar uma amostra de manchas confirmaria o
+  que é deslizamento e daria um acerto mais seguro.</li>
 </ul>
 <h2>Aviso</h2>
 <p>Os mapas são estimativas feitas a partir de imagens de satélite e de um modelo estatístico.
@@ -557,7 +578,7 @@ Eles indicam onde olhar com mais atenção e não substituem a vistoria da Defes
     map.addLayer({ id: "travessias", type: "circle", source: "travessias", layout: { visibility: "none" }, paint: { "circle-radius": 7, "circle-color": css("--agua"), "circle-stroke-color": "#fff", "circle-stroke-width": 2.5 } });
     map.addLayer({ id: "noticias", type: "circle", source: "noticias", layout: { visibility: "none" }, paint: { "circle-radius": 6, "circle-color": css("--noticia"), "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
     // cicatrizes (versão 5): arquivo à parte, carregado depois; ponto quando o zoom é pequeno, polígono quando grande
-    fetch("camadas/cicatrizes.geojson").then(r => r.json()).then(d => {
+    carregarCic(d => {
       CIC = d;
       const pts = { type: "FeatureCollection", features: d.features.map(f => { let c = f.geometry.coordinates;
         while (Array.isArray(c[0][0])) c = c[0];
@@ -572,7 +593,7 @@ Eles indicam onde olhar com mais atenção e não substituem a vistoria da Defes
       map.addLayer({ id: "cic-l", type: "line", source: "cic", minzoom: 14.5, layout: { visibility: "none" }, paint: { "line-width": 2 } }, antes);
       clicavel("cic-p", (f, ll) => popupCic(f, ll)); clicavel("cic-f", (f, ll) => popupCic(f, ll));
       if (atual === "cicatrizes") { ["cic-p", "cic-f", "cic-l"].forEach(i => ver(i, true)); pintarCic(); }
-    }).catch(() => {});
+    });
     map.addLayer({ id: "limite", type: "line", source: "limite", paint: { "line-color": "#ffffff", "line-width": 2.5, "line-dasharray": [3, 2] } });
 
     // nomes das localidades (marcadores HTML, sem fontes externas)
@@ -584,7 +605,7 @@ Eles indicam onde olhar com mais atenção e não substituem a vistoria da Defes
 
     clicavel("setores-f", (f, ll) => { const p = f.properties; popup(ll, `<span class="pop-t">Setor de risco do SGB</span>${p.nome}<br>Risco ${String(p.grau).toLowerCase()} · ${p.tipo}<br><span class="pop-d">Mapeamento oficial do Serviço Geológico do Brasil</span>`); });
     const nomeNivel = { 1: "Prioridade máxima", 2: "Prioridade alta", 3: "Prioridade média" };
-    clicavel("trechos", (f, ll) => { const p = f.properties; popup(ll, `<span class="pop-t">${p.rodovia}, km ${fmt(p.km_oficial_inicio, 1)} a ${fmt(p.km_oficial_fim, 1)}</span>${nomeNivel[p.nivel]} · ${fmt(p.extensao_m)} m<br>${p.processo === "encosta" ? "Encosta instável junto à pista" : "Fundo de vale, sujeito a erosão e enxurrada"}${p.cicatriz_2024_ate_100m ? "<br>Teve deslizamento a até 100 m em 2024." : ""}`); });
+    clicavel("trechos", (f, ll) => { const p = f.properties; popup(ll, `<span class="pop-t">${p.rodovia}, km ${fmt(p.km_oficial_inicio, 1)} a ${fmt(p.km_oficial_fim, 1)}</span>${nomeNivel[p.nivel]} · ${fmt(p.extensao_m)} m<br>${p.processo === "encosta" ? "Encosta instável junto à pista" : "Fundo de vale, sujeito a erosão e enxurrada"}${p.cic_anos ? `<br>Deslizamentos a até 100 m vistos pelo satélite em: ${p.cic_anos}.` : (p.cicatriz_2024_ate_100m ? "<br>Teve deslizamento a até 100 m em 2024." : "")}`); });
     clicavel("noticias", (f, ll) => { const n = f.properties; popup(ll, `<span class="pop-t">${n.rodovia} km ${fmt(n.km, 1)} · ${n.data}</span>${n.descricao}<br><span class="pop-d">${n.fonte}</span>${n.url ? `<br><a href="${n.url}" target="_blank" rel="noopener">abrir a notícia</a>` : ""}`); });
     clicavel("travessias", (f, ll) => { const t = f.properties; popup(ll, `<span class="pop-t">Ponte ou bueiro: ${t.rodovia}${t.km && t.km !== "null" ? " km " + fmt(t.km, 1) : ""}</span>Recebe a água de ${fmt(t.bacia_ha)} ha${t.cicatrizes_ha > 0.5 ? `, com ${fmt(t.cicatrizes_ha, 1)} ha de deslizamentos de 2024 acima` : ""}. Pode entupir com terra e galhos em chuva forte.`); });
 
@@ -614,16 +635,35 @@ Eles indicam onde olhar com mais atenção e não substituem a vistoria da Defes
     const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0); cb(x.getImageData(0, 0, c.width, c.height), c, x); }; im.src = src; };
   const hex = h => { const v = parseInt(h.slice(1), 16); return [v >> 16 & 255, v >> 8 & 255, v & 255]; };
   let cresc = null, mata = null;
-  const est = { cAno: 2026, cProj: true, mAno: 2025, mRisco: false, kMarg: true };
+  const est = { cAno: 2026, cProj: true, mAno: 2025, mRisco: false, kMarg: true, kMedia: false, kBaixa: false, kAno: "", kAnoN: 2016 };  // kAnoN 2016 = todos os anos
   let CIC = null;
+  // camadas/cicatrizes.js define window.CICATRIZES; por <script> funciona também abrindo o arquivo no computador
+  function carregarCic(cb) {
+    if (window.CICATRIZES) return cb(window.CICATRIZES);
+    const s = document.createElement("script"); s.src = "camadas/cicatrizes.js";
+    s.onload = () => { if (window.CICATRIZES) cb(window.CICATRIZES); }; document.head.appendChild(s);
+  }
+  // seção 27 do modelo: faixa de confiança de cada mancha (morador, alta, media, baixa) e chance estimada
+  const NOME_CONF = { morador: "conferido visualmente por morador", alta: "confiança alta", media: "confiança média", baixa: "confiança baixa" };
   function popupCic(f, ll) { const p = f.properties, d = p.c === "d";
-    popup(ll, `<span class="pop-t">${d ? "Deslizamento visto pelo satélite" : "Erosão na margem de rio"}</span>Código <b>${p.cod}</b>${p.tambem ? `<br><small>junta ${p.tambem.split(" ").length + 1} manchas sobrepostas${p.tambem.split(" ").length <= 8 ? ": " + p.tambem : ""}</small>` : ""}<br>${d || !p.tambem ? `Apareceu por volta de ${p.mes}` : `Mudanças vistas em ${p.anos}`}<br>Cerca de ${fmt(p.m2)} m²<br><span class="pop-d">Detectado na série de imagens Sentinel-2 (pixel de 10 m). Pode ser outra mudança no terreno: veja "Quanto este mapa acerta?".</span>`); }
+    const conf = d ? (p.conf === "morador" ? `<br><b>Conferido visualmente por morador</b> em fotos de satélite (pode ter erros)` :
+      `<br>Faixa: <b>${NOME_CONF[p.conf] || ""}</b>`) : "";
+    popup(ll, `<span class="pop-t">${d ? "Deslizamento visto pelo satélite" : "Erosão na margem de rio"}</span>Código <b>${p.cod}</b>${p.tambem ? `<br><small>junta ${p.tambem.split(" ").length + 1} manchas sobrepostas${p.tambem.split(" ").length <= 8 ? ": " + p.tambem : ""}</small>` : ""}<br>${d || !p.tambem ? `Apareceu por volta de ${p.mes}` : `Mudanças vistas em ${p.anos}`}<br>Cerca de ${fmt(p.m2)} m²${conf}<br><span class="pop-d">Detectado na série de imagens Sentinel-2 (pixel de 10 m). Pode ser outra mudança no terreno: veja "Quanto este mapa acerta?".</span>`); }
   function pintarCic() {
     if (!map.getLayer("cic-f")) return;
-    const filtro = est.kMarg ? ["has", "c"] : ["==", ["get", "c"], "d"];
-    const cor = ["case", ["==", ["get", "c"], "m"], css("--marg"), css("--cic")];
+    const tipo = est.kMarg ? ["has", "c"] : ["==", ["get", "c"], "d"];
+    const ocultas = [...(est.kMedia ? [] : ["media"]), ...(est.kBaixa ? [] : ["baixa"])];
+    let filtro = ocultas.length ? ["all", tipo, ["!", ["in", ["get", "conf"], ["literal", ocultas]]]] : tipo;
+    if (est.kAno) filtro = ["all", filtro, ["==", ["get", "ano"], +est.kAno]];
+    const cor = ["case", ["==", ["get", "c"], "m"], css("--marg"),
+      ["match", ["get", "conf"], "media", css("--cic-media"), "baixa", css("--cic-baixa"), css("--cic")]];
     ["cic-p", "cic-f", "cic-l"].forEach(i => map.setFilter(i, filtro));
     map.setPaintProperty("cic-p", "circle-color", cor); map.setPaintProperty("cic-f", "fill-color", cor); map.setPaintProperty("cic-l", "line-color", cor);
+    // conferidos por morador: contorno branco mais grosso
+    const mor = ["==", ["get", "conf"], "morador"];
+    map.setPaintProperty("cic-p", "circle-stroke-color", ["case", mor, css("--cic-borda-mor"), "#000"]);
+    map.setPaintProperty("cic-p", "circle-stroke-width", ["case", mor, 2, 0.6]);
+    map.setPaintProperty("cic-l", "line-width", ["case", mor, 3.5, 2]);
   }
   function iniciarCanvas() {
     ler(S.crescimento.img, (d, c, x) => { cresc = { d, c, x, o: x.createImageData(c.width, c.height) }; pintarCresc(); });
@@ -690,6 +730,7 @@ Eles indicam onde olhar com mais atenção e não substituem a vistoria da Defes
           ${linha("Sem cor", sc.area, sc.desl, sc.vezes)}
         </tbody></table>
         <p>As áreas coloridas ocupam ${pct(mA.pct_area + al.pct_area)}% do município e reuniram ${pct(mA.pct_deslizamentos_sgb + al.pct_deslizamentos_sgb)}% dos ${E.n_sgb} deslizamentos de 2024 mapeados pelo SGB. Cada parte do município foi testada com um modelo que não tinha visto os deslizamentos daquela parte. Mesmo em atenção muito alta, só ${pct(mA.pct_area_atingida_2024)}% do terreno deslizou em 2024: a cor indica onde é mais provável, não que vai deslizar.</p>
+        <p>2024 foi uma chuva extrema, e o mapa aprendeu com ela. Em deslizamentos de outros anos e numa conferência às cegas, só cerca de 1 em cada 4 caiu nas áreas coloridas (o acaso seria 1 em 6). <b>Área sem cor não é área sem risco.</b></p>
       </details>
       ${c1.html}
       <h3>Sinais de que o terreno está se mexendo</h3>
@@ -743,9 +784,9 @@ Eles indicam onde olhar com mais atenção e não substituem a vistoria da Defes
       document.getElementById("cr-proj").hidden = A !== 2026; pintarCresc(); };
     return { ids: ["cresc"], html: `<h2>Para onde a cidade cresceu e para onde tende a crescer?</h2>
       <p>Arraste a barra para ver a cidade ano a ano, desde 1985. Em 2026, o azul mostra onde a cidade tende a crescer: quanto mais forte, mais provável.</p>
-      <div class="ano"><button type="button" id="cr-play" aria-label="Ver o crescimento ano a ano">▶</button><output id="cr-ano">2026</output></div>
+      <div class="ano-bloco"><div class="ano"><button type="button" id="cr-play" aria-label="Ver o crescimento ano a ano">▶</button><output id="cr-ano">2026</output></div>
       <input type="range" id="cr-slider" min="1985" max="2026" step="1" value="${est.cAno}" aria-label="Ano">
-      <div class="escala"><span>1985</span><span>2000</span><span>2013</span><span>2026</span></div>
+      <div class="escala"><span>1985</span><span>2000</span><span>2013</span><span>2026</span></div></div>
       <div class="numero" id="cr-num"></div>
       <ul class="legenda">
         <li><span class="sw" style="background:var(--urb)"></span>Área urbana</li>
@@ -778,9 +819,9 @@ Eles indicam onde olhar com mais atenção e não substituem a vistoria da Defes
       pintarMata(); };
     return { ids: ["mata"], html: `<h2>Como a mata mudou desde ${M.base}?</h2>
       <p>Em ${M.base}, verde é mata nativa e amarelo é plantação de eucalipto, acácia ou pinus. Avance os anos: onde a mata foi cortada fica laranja, e onde ela surge ou volta aparece um tom mais claro.</p>
-      <div class="ano"><button type="button" id="m-play" aria-label="Ver ano a ano">▶</button><output id="m-ano">${M.fim}</output></div>
+      <div class="ano-bloco"><div class="ano"><button type="button" id="m-play" aria-label="Ver ano a ano">▶</button><output id="m-ano">${M.fim}</output></div>
       <input type="range" id="m-slider" min="${M.base}" max="${M.fim}" step="1" value="${est.mAno}" aria-label="Ano">
-      <div class="escala"><span>${M.base}</span><span>2009</span><span>2017</span><span>${M.fim}</span></div>
+      <div class="escala"><span>${M.base}</span><span>2009</span><span>2017</span><span>${M.fim}</span></div></div>
       <div class="numero" id="m-num"></div>
       <ul class="legenda">
         <li><span class="sw" style="background:var(--nativa)"></span>Mata nativa</li>
@@ -805,31 +846,54 @@ Eles indicam onde olhar com mais atenção e não substituem a vistoria da Defes
   vistas.cicatrizes = () => {
     const R = () => CIC && CIC.resumo;
     const aplicar = () => { const r = R(); if (r) {
-        const ha = r.anos.reduce((s, x) => s + x.desl_ha, 0), anos = r.anos.filter(x => x.desl > 0).sort((a, b) => b.desl - a.desl);
-        document.getElementById("k-num").innerHTML = `<b>${fmt(r.desl)}</b><span>deslizamentos vistos de ${r.anos[0].ano} a 2026 (${fmt(ha)} ha)${est.kMarg ? ` e ${fmt(r.marg)} trechos de erosão de margem` : ""}; o ano com mais foi ${anos[0].ano} (${fmt(anos[0].desl)})</span>`; }
+        est.kAno = est.kAnoN > 2016 ? String(est.kAnoN) : "";
+        document.getElementById("k-slider").value = est.kAnoN;
+        document.getElementById("k-anolab").value = est.kAno || "Todos";
+        const sel = est.kAno ? r.anos.filter(x => x.ano === +est.kAno) : r.anos;
+        const soma = k => sel.reduce((s, x) => s + ((x.desl_conf || {})[k] || 0), 0);
+        const desl = sel.reduce((s, x) => s + x.desl, 0), marg = sel.reduce((s, x) => s + x.marg, 0);
+        const mostr = desl - (est.kMedia ? 0 : soma("media")) - (est.kBaixa ? 0 : soma("baixa"));
+        const anos = r.anos.filter(x => x.desl > 0).sort((a, b) => b.desl - a.desl);
+        const quando = est.kAno ? `em ${est.kAno}` : `de ${r.anos[0].ano} a 2026`;
+        document.getElementById("k-num").innerHTML = `<b>${fmt(mostr)}</b><span>deslizamentos vistos ${quando}${est.kMarg ? ` e ${fmt(marg)} trechos de erosão de margem` : ""}; ${fmt(soma("morador"))} conferidos por morador e ${fmt(soma("alta"))} de confiança alta${est.kMedia ? `, ${fmt(soma("media"))} de confiança média` : ""}${est.kBaixa ? `, ${fmt(soma("baixa"))} de confiança baixa` : ""}${!est.kMedia || !est.kBaixa ? ` (${fmt((est.kMedia ? 0 : soma("media")) + (est.kBaixa ? 0 : soma("baixa")))} de confiança menor estão ocultos)` : ""}.${est.kAno ? "" : ` O ano com mais foi ${anos[0].ano}.`}</span>`; }
       pintarCic(); };
     const r = R() || {};
     const c3 = chave("ck-risco-k", "Mostrar as encostas de atenção", false, ["risco"]);
     return { ids: ["cic-p", "cic-f", "cic-l"], html: `<h2>Onde a terra já deslizou?</h2>
+      <div class="ano-bloco"><div class="ano"><button type="button" id="k-play" aria-label="Ver as cicatrizes ano a ano">▶</button><output id="k-anolab">Todos</output></div>
+      <input type="range" id="k-slider" min="2016" max="2026" step="1" value="${est.kAnoN}" aria-label="Ano (no início da barra, todos os anos)">
+      <div class="escala"><span>Todos</span><span>2019</span><span>2023</span><span>2026</span></div></div>
       <p>Cada ponto é uma mancha onde a vegetação sumiu de repente e não voltou logo, vista na série de imagens do satélite Sentinel-2 desde ${r.anos ? r.anos[0].ano : 2018}. Aproxime o mapa para ver o contorno e toque numa mancha para ver quando ela apareceu e o código dela.</p>
       <div class="numero" id="k-num"></div>
       <ul class="legenda">
-        <li><span class="sw ponto" style="background:var(--cic)"></span>Deslizamento</li>
+        <li><span class="sw ponto" style="background:var(--cic);outline:2px solid var(--cic-borda-mor)"></span>Deslizamento conferido por morador</li>
+        <li><span class="sw ponto" style="background:var(--cic)"></span>Confiança alta: cerca de 7 em cada 10 são deslizamento</li>
+        <li><span class="sw ponto" style="background:var(--cic-media)"></span>Confiança média: cerca de 1 em 3 (ocultos; use a caixinha)</li>
+        <li><span class="sw ponto" style="background:var(--cic-baixa)"></span>Confiança baixa: cerca de 1 em 4 (ocultos; use a caixinha)</li>
         <li><span class="sw ponto" style="background:var(--marg)"></span>Erosão na margem de rio</li>
       </ul>
       <details class="acerto" open><summary>Quanto este mapa acerta?</summary>
         <ul>
-          <li>Conferindo manchas sorteadas nas imagens, de ${r.conferencia_desl_min || 40}% a ${r.conferencia_desl_max || 58}% se confirmaram como deslizamento. O resto foi sobretudo corte de estrada ou obra, lavoura, ou mudança pequena demais para ter certeza.</li>
-          <li>Na chuva de maio de 2024, ${r.inventario_2024_pct || 84}% das manchas apontadas ficam junto de um deslizamento mapeado pelo SGB ou pela UFRGS. Mas o satélite viu só ${fmt(r.inventario_2024_pegos || 308)} dos ${fmt(r.inventario_2024_total || 816)} deslizamentos desses mapas: os pequenos e os escondidos por nuvem escapam.</li>
+          <li>Numa conferência às cegas de 200 manchas sorteadas (sem saber o que o modelo tinha dito), cerca de <b>3 em cada 4</b> manchas mostradas por padrão eram deslizamento (entre 62% e 83%). Quando não é, costuma ser corte de mata para lavoura ou corte de estrada ou obra.</li>
+          <li>A conferência é visual, à distância, feita por moradores, e pode ter erros.</li>
+          <li>Só entram deslizamentos com pelo menos 4 pixels (cerca de 400 m²) e com chuva de pelo menos 77 mm em 24 horas nos 45 dias antes. Deslizamentos pequenos ou de chuva fraca ficam de fora.</li>
+          <li>Das manchas com chuva forte que o modelo descartou, cerca de 2% eram deslizamento. O satélite não vê os deslizamentos pequenos, embaixo de árvores ou escondidos por nuvem.</li>
           <li>Erosão de margem: ${r.margem_confirmadas || 44} de ${r.margem_conferidas || 45} manchas conferidas se confirmaram.</li>
         </ul>
       </details>
       <label class="chave" for="ck-marg"><input type="checkbox" id="ck-marg" ${est.kMarg ? "checked" : ""}> Mostrar erosão na margem de rio</label>
+      <label class="chave" for="ck-media"><input type="checkbox" id="ck-media" ${est.kMedia ? "checked" : ""}> Mostrar também os de confiança média</label>
+      <label class="chave" for="ck-baixa"><input type="checkbox" id="ck-baixa" ${est.kBaixa ? "checked" : ""}> Mostrar também os de confiança baixa</label>
       ${c3.html}
-      <p class="nota">Viu uma mancha que não confere com o terreno? Anote o código dela (toque na mancha) e avise. A data é a da primeira imagem limpa que mostra a mudança; com nuvem, pode ser semanas depois. Manchas menores que cerca de 600 m² só aparecem quando estão perto de casas ou estradas. Este mapa mostra o que já aconteceu; o mapa de Encostas mostra onde é mais provável acontecer.</p>`,
+      <p class="nota">Viu uma mancha que não confere com o terreno? Anote o código dela (toque na mancha) e avise. A data é a da primeira imagem limpa que mostra a mudança (imagens com névoa são descartadas); com nuvem, pode ser semanas depois. Este mapa mostra o que já aconteceu; o mapa de Encostas mostra onde é mais provável acontecer.</p>`,
       depois: () => { c3.ligar(); aplicar();
         if (!R()) { const t = setInterval(() => { if (R()) { clearInterval(t); if (atual === "cicatrizes") aplicar(); } }, 300); }
-        document.getElementById("ck-marg").addEventListener("change", e => { est.kMarg = e.target.checked; aplicar(); }); } };
+        document.getElementById("ck-marg").addEventListener("change", e => { est.kMarg = e.target.checked; aplicar(); });
+        document.getElementById("ck-media").addEventListener("change", e => { est.kMedia = e.target.checked; aplicar(); });
+        document.getElementById("ck-baixa").addEventListener("change", e => { est.kBaixa = e.target.checked; aplicar(); });
+        document.getElementById("k-slider").addEventListener("input", e => { est.kAnoN = +e.target.value; aplicar(); });
+        document.getElementById("k-play").addEventListener("click", e => animar(e.currentTarget, "kAnoN", 2017, 2026, aplicar)); },
+      sair: parar };
   };
 
   const ALIAS = { casas: "encostas", desmatamento: "mata" };
