@@ -45,9 +45,8 @@ painel traz os números de acerto ao lado da legenda.
 ## Quanto os mapas acertam
 
 > **Resumo:** as encostas pintadas no mapa ocupam **16% do município** e reuniram **71% dos deslizamentos de
-> 2024**. Em outros anos e em deslizamentos que o modelo nunca viu, o acerto é bem menor: cerca de **1 em cada 4**
-> caiu nas áreas pintadas (o acaso seria 1 em 6). No mapa de cicatrizes, cerca de **3 em cada 4** manchas mostradas
-> são deslizamento.
+> 2024**. Nas chuvas extremas o mapa funciona bem; nas chuvas menores, com deslizamentos pequenos e espalhados, ele
+> acerta menos. No mapa de cicatrizes, cerca de **3 em cada 4** manchas mostradas são deslizamento.
 
 ### Encostas: deslizamentos de 2024 em cada cor
 
@@ -69,13 +68,14 @@ painel traz os números de acerto ao lado da legenda.
 
 | Teste | Deslizamentos nas áreas pintadas (16% do município) |
 |---|---:|
-| Deslizamentos de outros anos (2017–2023, 2025–2026), cada ano testado com um modelo que não o viu | **22%** |
-| 49 deslizamentos de uma conferência às cegas, que o modelo nunca viu | **27%** |
+| Chuva extrema de set–nov/2023, testada com um modelo que não a viu | **41%** |
+| Chuvas menores (2017–2022, 2025–2026), cada ano testado com um modelo que não o viu | **cerca de 20%** |
+| 49 deslizamentos de uma conferência às cegas, de vários anos, que o modelo nunca viu | **27%** |
 | Acaso (se o mapa fosse sorteado) | 15% |
 
-- Fora de uma chuva como a de 2024, o mapa ajuda, mas pouco: as áreas pintadas reúnem cerca de **1,5 a 1,8 vez** o
-  que se esperaria ao acaso. Nesses anos, muitos deslizamentos acontecem fora das encostas mais íngremes, em cortes de
-  estrada, terrenos mexidos e encostas menores.
+- Nas chuvas extremas (2023 e 2024), as áreas pintadas reuniram de 40% a 70% dos deslizamentos, em só 16% do
+  município. Nas chuvas menores, os deslizamentos são pequenos e espalhados, muitos em cortes de estrada e terrenos
+  mexidos, e o mapa acerta menos: cerca de 1 em cada 4 caiu nas áreas pintadas, contra 1 em 6 ao acaso.
 - **Como ler:** a cor diz onde é *mais provável*, não que vai deslizar. Mesmo em atenção muito alta, só cerca de 3% do
   terreno deslizou em 2024. E muitos deslizamentos acontecem em áreas sem cor: **área sem cor não é área sem risco**.
 
