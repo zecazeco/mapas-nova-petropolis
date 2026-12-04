@@ -22,14 +22,14 @@ chuva forte.
    olha o relevo (declive, forma da encosta, caminho da água), a cobertura do solo e o
    histórico de corte da mata, e aprendeu com os deslizamentos de 2024 de toda a região da Serra,
    não só do município. Usa também um resumo do que os
-   satélites viam de cada lugar em 2023, antes do desastre.
+   satélites viam de cada lugar em 2022, antes dos deslizamentos de 2023 e 2024.
 2. **Cicatrizes**: deslizamentos e erosão de margem de rio vistos pelo
    satélite de 2017 a 2026. Mostra o que já aconteceu; o mapa de Encostas mostra onde é mais
    provável acontecer. Cada mancha tem um código (toque nela): se alguma não confere com o
    terreno, informe o código para que seja corrigida.
 3. **Rodovias**: trechos da BR-116 e da RS-235 mais sujeitos a queda de barreira, com a
    quilometragem das placas, pontes e bueiros que podem entupir e deslizamentos
-   noticiados de 2016 a 2026. Cerca de 60% da BR-116 no município passa por encostas de
+   noticiados de 2016 a 2026. Cerca de 55% da BR-116 no município passa por encostas de
    atenção alta ou muito alta.
 4. **Crescimento da cidade**: a área urbana ano a ano desde 1985 e as regiões com tendência
    de crescimento nos próximos 10 anos (cerca de 210 ha no ritmo atual). Mostra também
@@ -44,7 +44,7 @@ painel traz os números de acerto ao lado da legenda.
 
 ## Quanto os mapas acertam
 
-> **Resumo:** as encostas pintadas no mapa ocupam **16% do município** e reuniram **71% dos deslizamentos de
+> **Resumo:** as encostas pintadas no mapa ocupam **16% do município** e reuniram **72% dos deslizamentos de
 > 2024**. O mapa aprendeu com essa chuva extrema; nas chuvas menores ainda não há um teste confiável de quanto ele
 > acerta. No mapa de cicatrizes, cerca de **3 em cada 4** manchas mostradas são deslizamento.
 
@@ -52,24 +52,28 @@ painel traz os números de acerto ao lado da legenda.
 
 | Cor no mapa | Área do município | Deslizamentos de 2024 | Comparado à média |
 |---|---:|---:|---:|
-| 🟥 Atenção muito alta | 5,5% | **46%** | **6,6×** |
-| 🟧 Atenção alta | 10,5% | **25%** | **1,9×** |
-| Sem cor (média e baixa) | 84% | 29% | 0,5× |
+| 🟥 Atenção muito alta | 5,3% | **45%** | **7,1×** |
+| 🟧 Atenção alta | 10,4% | **27%** | **2,2×** |
+| Sem cor (média e baixa) | 84% | 28% | 0,5× |
 
 - O teste usou os 335 deslizamentos de 2024 mapeados pelo Serviço Geológico do Brasil. Cada parte do município foi
   avaliada por um modelo que **não tinha visto** os deslizamentos daquela parte.
-- Em outro inventário independente (pontos da NASA), 72% dos deslizamentos caíram nas áreas coloridas. Dos 23 pontos
+- Em outro inventário independente (pontos da NASA), 84% dos deslizamentos caíram nas áreas coloridas. Dos 23 pontos
   de deslizamento conhecidos de moradores, 15 ficaram em atenção alta ou muito alta; das 13 quedas de barreira
-  noticiadas nas rodovias, 7.
+  noticiadas nas rodovias, 8.
+- Em cinco municípios vizinhos que o modelo **nunca viu** (Canela, Vale Real, Alto Feliz, Linha Nova e Picada Café), o
+  mesmo método reuniu **57%** dos deslizamentos de 2024 em 15% da área (de 31% a 82%, conforme o município).
 
 ### Encostas: e em outras chuvas?
 
 2024 foi uma chuva extrema, e o mapa aprendeu com ela. Nas chuvas menores, os deslizamentos são pequenos e espalhados,
 muitos em cortes de estrada e terrenos mexidos, e **ainda não sabemos com segurança quanto o mapa acerta**:
-- nos testes feitos até agora com as cicatrizes de outros anos, o resultado ficou perto do acaso;
-- mas esses testes são fracos: parte das cicatrizes desses anos não é deslizamento, e uma revisão de 12/2026 achou um
-  defeito no método (o modelo conseguia "ver" algumas cicatrizes nas imagens usadas como dado). O teste está sendo
-  refeito.
+
+- na chuva forte de 2023, cerca de **metade** das cicatrizes ficou nas áreas mais altas do mapa (15% do
+  município), mais de 3 vezes o acaso;
+- nas chuvas menores de outros anos, o resultado ficou **perto do acaso**;
+- esses números vêm de um teste refeito em 12/2026, sem um defeito que deixava o modelo "ver" algumas cicatrizes
+  nas imagens usadas como dado. Parte das cicatrizes ainda está sendo conferida, e os números podem mudar.
 - **Como ler:** a cor diz onde é *mais provável*, não que vai deslizar. Mesmo em atenção muito alta, só cerca de 3% do
   terreno deslizou em 2024. E muitos deslizamentos acontecem em áreas sem cor: **área sem cor não é área sem risco**.
 
@@ -114,7 +118,7 @@ fato aconteceu.
 ## Fontes
 
 - Imagens de satélite: Sentinel-2 (ESA/Copernicus), CBERS-4A (INPE) e Landsat (NASA/USGS)
-- Resumo das imagens de satélite de 2023: Satellite Embeddings (Google DeepMind, via Google Earth Engine)
+- Resumo das imagens de satélite de 2022: Satellite Embeddings (Google DeepMind, via Google Earth Engine)
 - Relevo: Copernicus DEM, FABDEM e Terrain Tiles (AWS)
 - Inventários de deslizamentos de 2024: Serviço Geológico do Brasil (SGB), UFRGS e NASA
 - Setores de risco: SGB, via Defesa Civil de Nova Petrópolis
