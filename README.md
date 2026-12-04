@@ -155,6 +155,11 @@ Estes mapas foram feitos só com dados gratuitos. O que mais faria diferença:
 - **Relevo com mais detalhe (LiDAR).** O relevo usado tem 30 m. Um levantamento LiDAR (laser aéreo, ~1 m) mostraria
   cicatrizes antigas escondidas sob a mata, cortes de estrada, a forma exata das encostas e por onde a água escorre,
   o que melhora tanto o mapa de encostas quanto o de cicatrizes.
+- **Mapa de solos mais detalhado.** O tipo e a profundidade do solo pesam muito: deslizamentos acontecem mais onde há
+  uma camada fina de terra sobre a rocha (como o Neossolo, solo raso e pedregoso) do que em solos profundos e bem
+  drenados (como o Nitossolo). Os mapas de solo disponíveis são muito grosseiros (um mesmo trecho do mapa cobre vários
+  morros) e, nos testes, não melhoraram o resultado. Um mapa de solos em escala de detalhe, com a profundidade até a
+  rocha medida em campo em alguns pontos, poderia ajudar, sobretudo junto com o relevo LiDAR.
 - **Mais pluviômetros (para o mapa de cicatrizes e para os alertas).** O mapa de encostas não usa chuva: ele mostra
   onde o terreno é frágil. Mas o mapa de cicatrizes só aceita um deslizamento quando houve chuva forte (77 mm em
   24 horas), e hoje essa chuva vem de um só pluviômetro no município e de um satélite com pixel de ~10 km. Uma chuva
