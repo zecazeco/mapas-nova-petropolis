@@ -79,18 +79,22 @@ muitos em cortes de estrada e terrenos mexidos, e **ainda não sabemos com segur
 
 ### Cicatrizes: as manchas são mesmo deslizamentos?
 
-Teste principal: **200 manchas sorteadas**, conferidas às cegas por morador (sem saber o que o modelo tinha dito),
-olhando as imagens do satélite da época da mudança e fotos de alta resolução de antes e depois.
+Teste principal: **199 manchas sorteadas** (12/2026), conferidas às cegas por morador (sem saber o que o modelo tinha
+dito), olhando as imagens do satélite da época da mudança e fotos de alta resolução de antes e depois.
 
 | O que foi medido | Resultado |
 |---|---:|
-| **Manchas que o mapa mostra** (confiança alta e conferidas por morador, ~800) | **cerca de 74%** são deslizamento (62% a 83%) |
-| Confiança alta | 71% (57% a 82%) |
-| Confiança média (oculta; aparece pela caixinha) | 35% (22% a 49%) |
-| Confiança baixa (oculta; aparece pela caixinha) | 26% (15% a 40%) |
+| **Manchas que o mapa mostra** (confiança alta e conferidas por morador, ~700) | **cerca de 77%** são deslizamento (68% a 85%) |
+| Confiança alta, já revisadas por morador nas imagens | 74% (62% a 84%) |
+| Confiança alta, nunca revisadas | 65% (53% a 75%) |
+| Confiança média (oculta; aparece pela caixinha) | 31% (17% a 49%) |
+| Confiança baixa (oculta; aparece pela caixinha) | 23% (9% a 43%) |
 | Manchas com chuva forte que o modelo descartou | cerca de 2% eram deslizamento |
 | Erosão de margem conferida nas imagens | 44 de 45 confirmadas |
 
+- Em 2024 as cicatrizes são grandes e típicas, e o acerto é maior (72% a 85% na confiança alta) do que nos outros anos
+  (54% a 62%).
+- Só entram deslizamentos com chuva forte pouco antes da mudança: pelo menos 77 mm em 24 horas ou 144 mm em 3 dias.
 - Quando não é deslizamento, a mancha costuma ser **corte de mata para lavoura** ou **corte de estrada ou obra**.
 - O satélite **não vê tudo**: deslizamentos pequenos (menos de ~400 m²), embaixo de árvores, de chuva fraca ou
   escondidos por nuvem ficam de fora.
@@ -162,7 +166,7 @@ Estes mapas foram feitos só com dados gratuitos. O que mais faria diferença:
   rocha medida em campo em alguns pontos, poderia ajudar, sobretudo junto com o relevo LiDAR.
 - **Mais pluviômetros (para o mapa de cicatrizes e para os alertas).** O mapa de encostas não usa chuva: ele mostra
   onde o terreno é frágil. Mas o mapa de cicatrizes só aceita um deslizamento quando houve chuva forte (77 mm em
-  24 horas), e hoje essa chuva vem de um só pluviômetro no município e de um satélite com pixel de ~10 km. Uma chuva
+  24 horas ou 144 mm em 3 dias), e hoje essa chuva vem de um só pluviômetro no município e de um satélite com pixel de ~10 km. Uma chuva
   forte isolada numa encosta pode passar sem registro, e o deslizamento que ela causou fica de fora. Com mais
   pluviômetros, o mapa de cicatrizes erraria menos, o mapa de encostas aprenderia com exemplos melhores, e daria para
   saber com mais segurança quanta chuva costuma provocar deslizamentos.

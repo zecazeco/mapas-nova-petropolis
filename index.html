@@ -263,8 +263,8 @@ muitos em cortes de estrada e terrenos mexidos, e <strong>ainda não sabemos com
   terreno deslizou em 2024. E muitos deslizamentos acontecem em áreas sem cor: <strong>área sem cor não é área sem risco</strong>.</li>
 </ul>
 <h3>Cicatrizes: as manchas são mesmo deslizamentos?</h3>
-<p>Teste principal: <strong>200 manchas sorteadas</strong>, conferidas às cegas por morador (sem saber o que o modelo tinha dito),
-olhando as imagens do satélite da época da mudança e fotos de alta resolução de antes e depois.</p>
+<p>Teste principal: <strong>199 manchas sorteadas</strong> (12/2026), conferidas às cegas por morador (sem saber o que o modelo tinha
+dito), olhando as imagens do satélite da época da mudança e fotos de alta resolução de antes e depois.</p>
 <div class="tabela"><table>
 <thead>
 <tr>
@@ -274,20 +274,24 @@ olhando as imagens do satélite da época da mudança e fotos de alta resoluçã
 </thead>
 <tbody>
 <tr>
-<td><strong>Manchas que o mapa mostra</strong> (confiança alta e conferidas por morador, ~800)</td>
-<td style="text-align: right;"><strong>cerca de 74%</strong> são deslizamento (62% a 83%)</td>
+<td><strong>Manchas que o mapa mostra</strong> (confiança alta e conferidas por morador, ~700)</td>
+<td style="text-align: right;"><strong>cerca de 77%</strong> são deslizamento (68% a 85%)</td>
 </tr>
 <tr>
-<td>Confiança alta</td>
-<td style="text-align: right;">71% (57% a 82%)</td>
+<td>Confiança alta, já revisadas por morador nas imagens</td>
+<td style="text-align: right;">74% (62% a 84%)</td>
+</tr>
+<tr>
+<td>Confiança alta, nunca revisadas</td>
+<td style="text-align: right;">65% (53% a 75%)</td>
 </tr>
 <tr>
 <td>Confiança média (oculta; aparece pela caixinha)</td>
-<td style="text-align: right;">35% (22% a 49%)</td>
+<td style="text-align: right;">31% (17% a 49%)</td>
 </tr>
 <tr>
 <td>Confiança baixa (oculta; aparece pela caixinha)</td>
-<td style="text-align: right;">26% (15% a 40%)</td>
+<td style="text-align: right;">23% (9% a 43%)</td>
 </tr>
 <tr>
 <td>Manchas com chuva forte que o modelo descartou</td>
@@ -300,6 +304,9 @@ olhando as imagens do satélite da época da mudança e fotos de alta resoluçã
 </tbody>
 </table></div>
 <ul>
+<li>Em 2024 as cicatrizes são grandes e típicas, e o acerto é maior (72% a 85% na confiança alta) do que nos outros anos
+  (54% a 62%).</li>
+<li>Só entram deslizamentos com chuva forte pouco antes da mudança: pelo menos 77 mm em 24 horas ou 144 mm em 3 dias.</li>
 <li>Quando não é deslizamento, a mancha costuma ser <strong>corte de mata para lavoura</strong> ou <strong>corte de estrada ou obra</strong>.</li>
 <li>O satélite <strong>não vê tudo</strong>: deslizamentos pequenos (menos de ~400 m²), embaixo de árvores, de chuva fraca ou
   escondidos por nuvem ficam de fora.</li>
@@ -393,7 +400,7 @@ fato aconteceu.</p>
   rocha medida em campo em alguns pontos, poderia ajudar, sobretudo junto com o relevo LiDAR.</li>
 <li><strong>Mais pluviômetros (para o mapa de cicatrizes e para os alertas).</strong> O mapa de encostas não usa chuva: ele mostra
   onde o terreno é frágil. Mas o mapa de cicatrizes só aceita um deslizamento quando houve chuva forte (77 mm em
-  24 horas), e hoje essa chuva vem de um só pluviômetro no município e de um satélite com pixel de ~10 km. Uma chuva
+  24 horas ou 144 mm em 3 dias), e hoje essa chuva vem de um só pluviômetro no município e de um satélite com pixel de ~10 km. Uma chuva
   forte isolada numa encosta pode passar sem registro, e o deslizamento que ela causou fica de fora. Com mais
   pluviômetros, o mapa de cicatrizes erraria menos, o mapa de encostas aprenderia com exemplos melhores, e daria para
   saber com mais segurança quanta chuva costuma provocar deslizamentos.</li>
@@ -863,9 +870,9 @@ Eles indicam onde olhar com mais atenção e não substituem a vistoria da Defes
       </ul>
       <details class="acerto" open><summary>Quanto este mapa acerta?</summary>
         <ul>
-          <li>Numa conferência às cegas de 200 manchas sorteadas (sem saber o que o modelo tinha dito), cerca de <b>3 em cada 4</b> manchas mostradas por padrão eram deslizamento (entre 62% e 83%). Quando não é, costuma ser corte de mata para lavoura ou corte de estrada ou obra.</li>
+          <li>Numa conferência às cegas de 199 manchas sorteadas (sem saber o que o modelo tinha dito), cerca de <b>3 em cada 4</b> manchas mostradas por padrão eram deslizamento (77%, entre 68% e 85%). Em 2024 o acerto é maior que nos outros anos. Quando não é, costuma ser corte de mata para lavoura ou corte de estrada ou obra.</li>
           <li>A conferência é visual, à distância, feita por moradores, e pode ter erros.</li>
-          <li>Só entram deslizamentos com pelo menos 4 pixels (cerca de 400 m²) e com chuva de pelo menos 77 mm em 24 horas nos 45 dias antes. Deslizamentos pequenos ou de chuva fraca ficam de fora.</li>
+          <li>Só entram deslizamentos com pelo menos 4 pixels (cerca de 400 m²) e com chuva forte pouco antes da mudança (pelo menos 77 mm em 24 horas ou 144 mm em 3 dias). Deslizamentos pequenos ou de chuva fraca ficam de fora.</li>
           <li>Das manchas com chuva forte que o modelo descartou, cerca de 2% eram deslizamento. O satélite não vê os deslizamentos pequenos, embaixo de árvores ou escondidos por nuvem.</li>
           <li>Erosão de margem: ${r.margem_confirmadas || 44} de ${r.margem_conferidas || 45} manchas conferidas se confirmaram.</li>
         </ul>
