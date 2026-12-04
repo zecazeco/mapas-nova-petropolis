@@ -45,8 +45,8 @@ painel traz os números de acerto ao lado da legenda.
 ## Quanto os mapas acertam
 
 > **Resumo:** as encostas pintadas no mapa ocupam **16% do município** e reuniram **71% dos deslizamentos de
-> 2024**. Nas chuvas extremas o mapa funciona bem; nas chuvas menores, com deslizamentos pequenos e espalhados, ele
-> acerta menos. No mapa de cicatrizes, cerca de **3 em cada 4** manchas mostradas são deslizamento.
+> 2024**. O mapa aprendeu com essa chuva extrema; nas chuvas menores ainda não há um teste confiável de quanto ele
+> acerta. No mapa de cicatrizes, cerca de **3 em cada 4** manchas mostradas são deslizamento.
 
 ### Encostas: deslizamentos de 2024 em cada cor
 
@@ -64,18 +64,12 @@ painel traz os números de acerto ao lado da legenda.
 
 ### Encostas: e em outras chuvas?
 
-2024 foi uma chuva extrema, e o mapa aprendeu com ela. Para saber como ele se sai em outras situações:
-
-| Teste | Deslizamentos nas áreas pintadas (16% do município) |
-|---|---:|
-| Chuva extrema de set–nov/2023, testada com um modelo que não a viu | **41%** |
-| Chuvas menores (2017–2022, 2025–2026), cada ano testado com um modelo que não o viu | **cerca de 20%** |
-| 49 deslizamentos de uma conferência às cegas, de vários anos, que o modelo nunca viu | **27%** |
-| Acaso (se o mapa fosse sorteado) | 15% |
-
-- Nas chuvas extremas (2023 e 2024), as áreas pintadas reuniram de 40% a 70% dos deslizamentos, em só 16% do
-  município. Nas chuvas menores, os deslizamentos são pequenos e espalhados, muitos em cortes de estrada e terrenos
-  mexidos, e o mapa acerta menos: cerca de 1 em cada 4 caiu nas áreas pintadas, contra 1 em 6 ao acaso.
+2024 foi uma chuva extrema, e o mapa aprendeu com ela. Nas chuvas menores, os deslizamentos são pequenos e espalhados,
+muitos em cortes de estrada e terrenos mexidos, e **ainda não sabemos com segurança quanto o mapa acerta**:
+- nos testes feitos até agora com as cicatrizes de outros anos, o resultado ficou perto do acaso;
+- mas esses testes são fracos: parte das cicatrizes desses anos não é deslizamento, e uma revisão de 12/2026 achou um
+  defeito no método (o modelo conseguia "ver" algumas cicatrizes nas imagens usadas como dado). O teste está sendo
+  refeito.
 - **Como ler:** a cor diz onde é *mais provável*, não que vai deslizar. Mesmo em atenção muito alta, só cerca de 3% do
   terreno deslizou em 2024. E muitos deslizamentos acontecem em áreas sem cor: **área sem cor não é área sem risco**.
 
@@ -107,11 +101,13 @@ fato aconteceu.
 
 | Azul no mapa | Virou cidade ali ou a até 100 m | O próprio terreno virou cidade | Comparado ao acaso |
 |---|---:|---:|---:|
-| Forte | **69%** | 9,2% | **18×** |
-| Média | 57% | 5,7% | 11× |
-| Fraca | 53% | 4,2% | 8× |
+| Forte | **55%** | 5,4% | **11×** |
+| Média | 54% | 4,6% | 9× |
+| Fraca | 52% | 4,5% | 9× |
 
-- **60%** de tudo o que virou cidade de 2016 a 2021 ficou dentro do azul ou a até 100 m dele.
+- **54%** de tudo o que virou cidade de 2016 a 2021 ficou dentro do azul ou a até 100 m dele.
+- O teste não usa as estradas: as de hoje incluem as ruas abertas para a cidade nova desses anos, o que inflava o
+  acerto (versão anterior desta página: 69% e 18× na faixa forte).
 - **Como ler:** o mapa acerta bem a *região* para onde a cidade vai, não o *lote*. O teste
   cobriu 6 anos; em 10 anos, como no mapa, as taxas tendem a ser maiores.
 
